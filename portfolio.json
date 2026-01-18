@@ -1,0 +1,141 @@
+{
+  "personal": {
+    "name": "Sohaib Khan",
+    "shortName": "Sohaib",
+    "title": "Flutter Developer",
+    "company": "Cloud Business Company",
+    "tagline": "Open to Opportunities",
+    "bio": "Flutter Developer with 3+ years of experience building scalable mobile applications for Android and iOS. Expertise in Flutter, Dart, Firebase, REST APIs, and secure authentication. Seeking opportunities to contribute to innovative teams building impactful products.",
+    "yearsOfExperience": "3+"
+  },
+  "contact": {
+    "email": "sohaib.akhund209@gmail.com",
+    "phone": "+966538038296",
+    "whatsapp": "966538038296",
+    "location": {
+      "city": "Riyadh",
+      "country": "KSA",
+      "coordinates": {
+        "latitude": "24.7136° N",
+        "longitude": "46.6753° E"
+      }
+    }
+  },
+  "social": {
+    "github": "https://github.com/sohaibkhan209",
+    "linkedin": "https://linkedin.com/in/sohaibkhan209",
+    "whatsappMessage": "Hello Sohaib, I'd like to connect."
+  },
+  "projects": [
+    {
+      "id": 1,
+      "title": "BeesApp",
+      "description": "Multi-platform business & rewards system with bilingual localization (EN/AR).",
+      "tags": ["Flutter", "Backend APIs"],
+      "image": "assets/images/project-beesapp.jpg",
+      "link": "https://beesapp.sa",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "Knee Osteoarthritis KL Classification",
+      "description": "Flutter app with CNN model achieving 93% accuracy on X-ray classification.",
+      "tags": ["Machine Learning", "CNN"],
+      "image": "assets/images/project-kl-classification.png",
+      "link": "https://github.com/sohaibkhan209/KOASystemFlutter",
+      "featured": true
+    },
+    {
+      "id": 3,
+      "title": "E-Commerce Shopping App",
+      "description": "Full-featured shopping app with cart, payments, and real-time order tracking.",
+      "tags": ["Flutter", "Firebase"],
+      "image": "assets/images/project-ecommerce.webp",
+      "link": "https://github.com/sohaibkhan209",
+      "featured": true
+    },
+    {
+      "id": 4,
+      "title": "Social Media App",
+      "description": "Real-time social platform with chat, posts, stories, and push notifications.",
+      "tags": ["Flutter", "Firebase"],
+      "image": "assets/images/project-social-app.jpg",
+      "link": "https://github.com/sohaibkhan209",
+      "featured": true
+    },
+    {
+      "id": 5,
+      "title": "Fitness Tracker App",
+      "description": "Health & fitness app with workout plans, progress tracking, and analytics.",
+      "tags": ["Flutter", "HealthKit"],
+      "image": "assets/images/project-fitness-app.png",
+      "link": "https://github.com/sohaibkhan209",
+      "featured": true
+    },
+    {
+      "id": 6,
+      "title": "Admin Dashboard",
+      "description": "Responsive admin panel with data visualization, reports, and user management.",
+      "tags": ["Flutter Web", "Charts"],
+      "image": "assets/images/project-dashboard.webp",
+      "link": "https://github.com/sohaibkhan209",
+      "featured": true
+    }
+  ],
+  "skills": {
+    "languages": ["Dart", "Python", "C/C++", "Java", "JavaScript"],
+    "frameworks": ["Flutter", "Django", "REST APIs"],
+    "tools": ["Firebase", "Git", "Figma", "VS Code", "Android Studio"],
+    "databases": ["SQLite", "Firestore", "MySQL"],
+    "other": ["State Management (Provider, GetX, Bloc)", "CI/CD", "Agile/Scrum"]
+  },
+  "experience": [
+    {
+      "id": 1,
+      "company": "Cloud Business Company",
+      "role": "Flutter Developer",
+      "location": "Riyadh, KSA",
+      "period": "Feb 2025 - Present",
+      "current": true
+    },
+    {
+      "id": 2,
+      "company": "CECOS College",
+      "role": "Lab Demonstrator",
+      "location": "Peshawar, PK",
+      "period": "Sep 2024 - Jan 2025",
+      "current": false
+    },
+    {
+      "id": 3,
+      "company": "Hoop Interactive",
+      "role": "Flutter Developer",
+      "location": "Peshawar, PK",
+      "period": "Feb 2022 - Nov 2023",
+      "current": false
+    },
+    {
+      "id": 4,
+      "company": "UET Sports Society",
+      "role": "Treasurer",
+      "location": "Peshawar, PK",
+      "period": "Sep 2023 - Aug 2024",
+      "current": false
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "institution": "UET Peshawar",
+      "degree": "B.S. in Computer Science",
+      "period": "Sep 2020 - Jul 2024"
+    }
+  ],
+  "meta": {
+    "siteTitle": "Sohaib Khan - Flutter Developer",
+    "copyright": "© 2026 SOHAIB KHAN",
+    "resumePath": "assets/resume/Sohaib-Resume.pdf",
+    "heroImage": "assets/images/Sohaib-Hero.jpg",
+    "aboutImage": "assets/images/Sohaib-About.jpg"
+  }
+}
