@@ -86,6 +86,18 @@ changes. They currently point at `https://sohaibkhan.dev/`.
 
 Caches must be refreshed manually, or old previews persist for weeks:
 
+- **Bing / Yandex / Seznam / Naver:** automated via IndexNow — resubmit with:
+
+  ```bash
+  KEY=010f446a4fea337c4bd83339fd363f94
+  curl -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" \
+    -d "{\"host\":\"www.sohaibkhan.dev\",\"key\":\"$KEY\",
+         \"keyLocation\":\"https://www.sohaibkhan.dev/$KEY.txt\",
+         \"urlList\":[\"https://www.sohaibkhan.dev/\"]}"
+  ```
+
+  Do **not** delete `010f446a4fea337c4bd83339fd363f94.txt` from the repo root —
+  IndexNow verifies ownership by fetching it. Google does not participate.
 - **Google:** [Search Console](https://search.google.com/search-console) → URL
   Inspection → *Request Indexing*
 - **LinkedIn:** [Post Inspector](https://www.linkedin.com/post-inspector/) →
