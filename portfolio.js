@@ -402,7 +402,9 @@ window.PORTFOLIO = {
      META
   ====================================================================== */
   meta: {
-    siteTitle: "Sohaib Khan — Full-Stack Developer | Web, Mobile & GenAI",
+    // NOTE: page title, description, Open Graph and structured data are static
+    // in the <head> of index.html — social crawlers do not run JavaScript.
+    // Update them there when the headline below changes.
     copyrightName: "SOHAIB KHAN",
     resumePath: "assets/resume/Sohaib-Khan-Resume.pdf",
     heroImage: "assets/images/Sohaib-Hero-opt.jpg",

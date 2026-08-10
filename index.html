@@ -4,7 +4,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="site-title">Sohaib Khan — Full-Stack Developer | Web, Mobile &amp; GenAI</title>
+  <title id="site-title">Sohaib Khan — Full-Stack Developer | React, Next.js, FastAPI, Flutter &amp; GenAI</title>
+
+  <!-- ==========================================================
+       SEO — these tags MUST stay static in the HTML.
+       Social crawlers (LinkedIn, WhatsApp, X, Facebook, Slack) do
+       not execute JavaScript, so anything injected at runtime is
+       invisible to them and link previews fall back to stale data.
+       Update alongside portfolio.js when the headline changes.
+  =========================================================== -->
+  <meta name="description" content="Full-Stack Developer with 5+ years building enterprise web, mobile and AI/GenAI applications. React &amp; Next.js front-ends, FastAPI and NestJS microservices, Flutter and React Native apps live on the App Store and Google Play. Based in Makkah, Saudi Arabia — open to Riyadh. Transferable Iqama.">
+  <meta name="keywords" content="Full-Stack Developer, Full Stack Developer Saudi Arabia, React Developer, Next.js Developer, TypeScript Developer, FastAPI Developer, NestJS Developer, Python Developer, Flutter Developer, React Native Developer, GenAI Developer, AI Engineer, RAG, LLM Integration, Microservices, Docker, Google Cloud, PostgreSQL, Redis, Sohaib Khan, Developer Makkah, Developer Riyadh, Software Engineer KSA">
+  <meta name="author" content="Sohaib Khan">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#08090A">
+  <link rel="canonical" href="https://www.sohaibkhan.dev/">
+
+  <!-- Open Graph (LinkedIn, WhatsApp, Facebook, Slack) -->
+  <meta property="og:title" content="Sohaib Khan — Full-Stack Developer | Web, Mobile &amp; GenAI">
+  <meta property="og:description" content="5+ years building enterprise web, mobile and GenAI applications. React, Next.js, FastAPI, NestJS, Flutter — with 5+ apps live on the App Store and Google Play.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://www.sohaibkhan.dev/">
+  <meta property="og:image" content="https://www.sohaibkhan.dev/assets/images/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sohaib Khan — Full-Stack Developer at Vision Solutions. React, Next.js, FastAPI, Flutter, GenAI.">
+  <meta property="og:site_name" content="Sohaib Khan — Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta property="profile:first_name" content="Sohaib">
+  <meta property="profile:last_name" content="Khan">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sohaib Khan — Full-Stack Developer">
+  <meta name="twitter:description" content="Enterprise web, mobile &amp; GenAI applications. React · Next.js · FastAPI · NestJS · Flutter · GCP.">
+  <meta name="twitter:image" content="https://www.sohaibkhan.dev/assets/images/og-card.jpg">
+  <meta name="twitter:image:alt" content="Sohaib Khan — Full-Stack Developer">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sohaib Khan",
+    "givenName": "Sohaib",
+    "familyName": "Khan",
+    "jobTitle": "Full-Stack Developer",
+    "description": "Full-Stack Developer with 5+ years building production-grade enterprise web, mobile and AI/GenAI applications. React and Next.js front-ends on FastAPI and NestJS microservices, containerised with Docker and shipped through CI/CD to Google Cloud.",
+    "url": "https://www.sohaibkhan.dev/",
+    "image": "https://www.sohaibkhan.dev/assets/images/og-card.jpg",
+    "email": "sohaib.akhund209@gmail.com",
+    "telephone": "+966538038296",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Makkah",
+      "addressCountry": "Saudi Arabia"
+    },
+    "sameAs": [
+      "https://github.com/sohaibkhan209",
+      "https://linkedin.com/in/sohaibkhan209"
+    ],
+    "knowsLanguage": ["English", "Urdu", "Arabic"],
+    "knowsAbout": [
+      "Full-Stack Development", "TypeScript", "JavaScript", "React", "Next.js",
+      "Python", "FastAPI", "NestJS", "Node.js", "REST APIs", "Microservices",
+      "JWT Authentication", "Role-Based Access Control",
+      "Generative AI", "LLM API Integration", "Retrieval-Augmented Generation",
+      "Vector Databases", "Agentic AI Workflows", "Machine Learning",
+      "Flutter", "Dart", "React Native", "iOS Development", "Android Development",
+      "Docker", "CI/CD", "Google Cloud Platform", "PostgreSQL", "Redis", "Firebase"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Engineering & Technology (UET), Peshawar",
+      "description": "BSc Computer Science, 2020–2024"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Vision Solutions",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Makkah",
+        "addressCountry": "Saudi Arabia"
+      }
+    }
+  }
+  </script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -12,9 +97,6 @@
 
   <!-- Content (single source of truth — loaded before render) -->
   <script src="portfolio.js"></script>
-
-  <!-- SEO / structured data -->
-  <script src="seo.js" defer></script>
 
   <!-- Styles -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -722,9 +804,8 @@
     /* ==============================================================
        HEAD / GLOBAL TEXT
     ============================================================== */
-    document.title = D.meta.siteTitle;
-    $('#site-title').textContent = D.meta.siteTitle;
-
+    /* Title and meta tags are static in <head> — crawlers never run this
+       script, so overriding them here would only hide the change from them. */
     $('#nav-logo').innerHTML = D.personal.shortName + '<span class="text-red-500 text-3xl leading-none">.</span>';
 
     const mailto = 'mailto:' + D.contact.email;

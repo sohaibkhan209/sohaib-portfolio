@@ -56,22 +56,52 @@ To regenerate the PDF after editing the source:
 Keep `resume-source.html` and `portfolio.js` in sync so the CV and the site tell
 the same story.
 
-## SEO
+## SEO — read this before changing the headline
 
-`seo.js` injects meta tags, Open Graph/Twitter cards and Person structured data,
-reading names and roles from `portfolio.js`. **Update `SITE.url` in `seo.js`,
-`sitemap.xml` and `robots.txt` if the domain changes** — they currently point at
-`https://sohaibkhan.dev/`.
+Page title, description, Open Graph/Twitter tags and the Person structured data
+are **static in the `<head>` of `index.html`**, not generated from
+`portfolio.js`. That is deliberate: LinkedIn, WhatsApp, X, Facebook and Slack
+crawlers never execute JavaScript, so anything injected at runtime is invisible
+to them and link previews fall back to stale cached data.
+
+So when you change your title or pitch, update **both**:
+1. `portfolio.js` — what visitors read on the page
+2. the `<head>` of `index.html` — what search engines and link previews read
+
+The share image is `assets/images/og-card.jpg` (1200×630). Regenerate it from
+`assets/images/og-card-source.html`:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --screenshot=/tmp/og.png --window-size=1200,630 \
+  --hide-scrollbars --virtual-time-budget=6000 \
+  file://$PWD/assets/images/og-card-source.html
+sips -s format jpeg -s formatOptions 88 /tmp/og.png --out assets/images/og-card.jpg
+```
+
+`sitemap.xml` and `robots.txt` also carry the domain — update all three if it
+changes. They currently point at `https://sohaibkhan.dev/`.
+
+### After deploying a change to the title or description
+
+Caches must be refreshed manually, or old previews persist for weeks:
+
+- **Google:** [Search Console](https://search.google.com/search-console) → URL
+  Inspection → *Request Indexing*
+- **LinkedIn:** [Post Inspector](https://www.linkedin.com/post-inspector/) →
+  paste the URL → *Inspect* (clears their cache immediately)
+- **Facebook/WhatsApp:** [Sharing Debugger](https://developers.facebook.com/tools/debug/)
+  → *Scrape Again*
 
 ## Files
 
 ```
-index.html      layout + rendering logic
-portfolio.js    all content (single source of truth)
-seo.js          meta tags + structured data
+index.html      layout, static SEO tags, rendering logic
+portfolio.js    all page content (single source of truth)
 sitemap.xml     search engine sitemap
 robots.txt      crawler directives
+vercel.json     caching + security headers
 favicon.svg     site icon
-assets/images/  photos and project imagery
+assets/images/  photos, project imagery, OG share card + its source
 assets/resume/  résumé PDF + its HTML source
 ```
