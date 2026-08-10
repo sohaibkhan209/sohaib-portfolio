@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sohaib Khan — Full-Stack Developer</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.9pt;
+    line-height: 1.34;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  a { color: #1a1a1a; text-decoration: none; }
+
+  /* ---------- Header ---------- */
+  .name {
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: -0.4pt;
+    margin: 0;
+    color: #000;
+  }
+  .role {
+    font-size: 9.8pt;
+    font-weight: 500;
+    color: #b3261e;
+    margin: 3pt 0 5pt;
+    letter-spacing: 0.1pt;
+  }
+  .contact {
+    font-size: 8.8pt;
+    color: #444;
+  }
+  .contact span + span::before { content: "  •  "; color: #aaa; }
+
+  .rule { border: none; border-top: 1.4pt solid #1a1a1a; margin: 7pt 0 0; }
+
+  /* ---------- Sections ---------- */
+  h2 {
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.1pt;
+    color: #000;
+    margin: 8pt 0 4pt;
+    padding-bottom: 2pt;
+    border-bottom: 0.6pt solid #c9c9c9;
+  }
+
+  p.summary { margin: 0; text-align: justify; }
+
+  /* ---------- Skills ---------- */
+  table.skills { width: 100%; border-collapse: collapse; }
+  table.skills td { vertical-align: top; padding: 1.1pt 0; }
+  table.skills td.k {
+    width: 108pt;
+    font-weight: 700;
+    color: #000;
+    padding-right: 8pt;
+  }
+
+  /* ---------- Entries ---------- */
+  .entry { margin-bottom: 6pt; }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10pt;
+  }
+  .entry-title { font-weight: 700; color: #000; font-size: 9.4pt; }
+  .entry-org { font-weight: 500; color: #333; }
+  .entry-meta { font-size: 8.6pt; color: #555; white-space: nowrap; }
+
+  ul { margin: 2pt 0 0; padding-left: 11pt; }
+  li { margin-bottom: 1.4pt; }
+  li::marker { color: #b3261e; }
+
+  .tech { font-size: 8.5pt; color: #555; margin-top: 2.5pt; }
+  .tag {
+    font-size: 7.4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+    border: 0.6pt solid #b3261e;
+    color: #b3261e;
+    padding: 0.8pt 3.2pt;
+    border-radius: 2pt;
+    margin-left: 4pt;
+    white-space: nowrap;
+  }
+
+  .two-col { display: flex; gap: 18pt; }
+  .two-col > div { flex: 1; }
+
+  .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <h1 class="name">SOHAIB KHAN</h1>
+  <div class="role">Full-Stack Developer | Enterprise Web, Mobile &amp; AI / GenAI Applications</div>
+  <div class="contact">
+    <span>sohaib.akhund209@gmail.com</span><span>+966 53 803 8296</span><span>Makkah, KSA (open to Riyadh)</span><span>Transferable Iqama</span>
+  </div>
+  <div class="contact" style="margin-top:2pt">
+    <span>linkedin.com/in/sohaibkhan209</span><span>github.com/sohaibkhan209</span>
+  </div>
+  <hr class="rule">
+
+  <!-- ================= SUMMARY ================= -->
+  <h2>Professional Summary</h2>
+  <p class="summary">
+    Full-Stack Developer with 5+ years building production-grade enterprise web, mobile, and AI/GenAI applications.
+    Strong in JavaScript/TypeScript with React and Next.js front-ends, and REST/microservice back-ends in FastAPI and
+    NestJS secured by JWT authentication and role-based access control (RBAC). Hands-on integrating GenAI services —
+    LLM APIs, RAG pipelines, chatbots, and vector databases — into decision-support dashboards. Experienced with
+    cross-platform mobile delivery using Flutter and React Native (Expo), containerised (Docker) cloud-native
+    deployment, CI/CD, UAT, secure SDLC, and post go-live monitoring and performance tuning. Delivered 5+ live
+    applications on the Apple App Store and Google Play. Currently building enterprise fleet, HR, and operations
+    platforms at Vision Solutions, Makkah.
+  </p>
+
+  <!-- ================= SKILLS ================= -->
+  <h2>Core Technical Skills</h2>
+  <table class="skills">
+    <tr><td class="k">Languages</td><td>JavaScript, TypeScript, Python, Dart, SQL</td></tr>
+    <tr><td class="k">Frontend</td><td>React, Next.js, responsive UI, SSR / SSG / ISR, Redux, Hooks &amp; Context, Tailwind CSS, HTML5, CSS3</td></tr>
+    <tr><td class="k">Backend &amp; APIs</td><td>REST APIs, microservices architecture, FastAPI, NestJS (Node.js/TypeScript), JWT authentication, RBAC, SQLAlchemy, Alembic, Pydantic, TypeORM, API contract design</td></tr>
+    <tr><td class="k">AI &amp; GenAI</td><td>LLM / GenAI API integration, RAG architecture, agentic AI workflows, chatbots, vector databases, semantic search, inference APIs, AI decision-support dashboards</td></tr>
+    <tr><td class="k">Mobile</td><td>Flutter, Dart, React Native (Expo / Expo Go), iOS &amp; Android, NFC, push notifications, Provider / Riverpod, OTA updates (EAS), App Store &amp; Play Store deployment</td></tr>
+    <tr><td class="k">DevOps &amp; Cloud</td><td>Docker, containerised microservices, CI/CD pipelines, secure SDLC, Git, GitHub, GCP (Cloud Run, Cloud SQL, Cloud Storage), Firebase</td></tr>
+    <tr><td class="k">Databases</td><td>PostgreSQL (indexing, migrations), Redis (caching, pub/sub), Firebase Firestore</td></tr>
+    <tr><td class="k">Delivery</td><td>Agile delivery, UAT support, defect resolution, production deployment, monitoring &amp; performance tuning, technical documentation (UI architecture, API contracts, deployment artifacts)</td></tr>
+  </table>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <h2>Professional Experience</h2>
+
+  <div class="entry avoid-break">
+    <div class="entry-head">
+      <div><span class="entry-title">Full-Stack &amp; Mobile Developer</span> — <span class="entry-org">Vision Solutions</span></div>
+      <div class="entry-meta">Makkah, KSA &nbsp;|&nbsp; Jan 2025 – Present</div>
+    </div>
+    <ul>
+      <li>Engineer Vision Fleet and Vision HR — two live enterprise platforms shipped to the Apple App Store and Google Play — using TypeScript / Next.js front-ends with FastAPI and NestJS microservices.</li>
+      <li>Design and build REST APIs secured with JWT and role-based access control (RBAC) for employees, managers, and administrators, documenting API contracts and UI architecture for downstream teams.</li>
+      <li>Deliver real-time capabilities — GPS tracking, geofencing, route optimisation, and live WebSocket dashboards — backed by Redis caching to meet enterprise performance targets.</li>
+      <li>Build and ship cross-platform mobile apps with Flutter and React Native (Expo), using Expo Go for rapid iteration and EAS for store builds and over-the-air updates.</li>
+      <li>Containerise services with Docker and run CI/CD pipelines to Google Cloud Run, supporting UAT, production deployment, monitoring, performance tuning, and post go-live support.</li>
+    </ul>
+  </div>
+
+  <div class="entry avoid-break">
+    <div class="entry-head">
+      <div><span class="entry-title">Full-Stack Developer</span> — <span class="entry-org">Cloud Business Company</span></div>
+      <div class="entry-meta">Dammam, KSA &nbsp;|&nbsp; Aug 2024 – Jan 2025</div>
+    </div>
+    <ul>
+      <li>Delivered BeesApp, a live cross-platform retail loyalty platform, integrating REST APIs, NFC visit detection, a digital points wallet, and gamified retention flows for iOS and Android.</li>
+      <li>Used Redis pub/sub for live notifications and feed ranking; managed GCP infrastructure and Git / GitHub CI/CD release pipelines through to app-store deployment.</li>
+    </ul>
+  </div>
+
+  <div class="entry avoid-break">
+    <div class="entry-head">
+      <div><span class="entry-title">Full-Stack Developer</span> — <span class="entry-org">CECOS College London</span></div>
+      <div class="entry-meta">London, UK &nbsp;|&nbsp; Nov 2023 – Aug 2024</div>
+    </div>
+    <ul>
+      <li>Built an academic portal with Next.js, FastAPI, and PostgreSQL, applying RBAC across faculty, staff, and student roles.</li>
+      <li>Developed React dashboards for performance tracking, reporting, and Moodle LMS data visualisation; integrated Redis session caching and Google Cloud Storage.</li>
+      <li>Deployed on Cloud Run with automated reporting pipelines that reduced manual administration.</li>
+    </ul>
+  </div>
+
+  <div class="entry avoid-break">
+    <div class="entry-head">
+      <div><span class="entry-title">Full-Stack &amp; Mobile Developer</span> — <span class="entry-org">Hoop</span></div>
+      <div class="entry-meta">Peshawar, Pakistan &nbsp;|&nbsp; Dec 2021 – Nov 2023</div>
+    </div>
+    <ul>
+      <li>Built internal business applications with Next.js, FastAPI, PostgreSQL, SQLAlchemy, Alembic, and JWT-secured REST APIs.</li>
+      <li>Containerised backend services and deployed on Google Cloud Run and Cloud SQL; implemented Redis caching and CI/CD workflows that improved response times and reduced database load.</li>
+    </ul>
+  </div>
+
+  <!-- ================= PROJECTS ================= -->
+  <h2>Key Projects</h2>
+
+  <div class="entry avoid-break">
+    <div class="entry-head">
+      <div><span class="entry-title">Vision Fleet</span> — <span class="entry-org">Enterprise Fleet Management</span><span class="tag">Live · Enterprise</span></div>
+      <div class="entry-meta">App Store &amp; Google Play</div>
+    </div>
+    <div class="tech">Flutter, Next.js, TypeScript, FastAPI, NestJS, PostgreSQL, Redis, WebSockets, Docker, GCP</div>
+    <ul>
+      <li>Live GPS tracking, geofencing, route optimisation, trip history, driver monitoring, and automated maintenance scheduling.</li>
+      <li>Next.js admin dashboard with real-time WebSocket updates, RBAC, and analytics, backed by scalable API services on GCP.</li>
+    </ul>
+  </div>
+
+  <div class="entry avoid-break">
+    <div class="entry-head">
+      <div><span class="entry-title">Vision Solution HR</span> — <span class="entry-org">Enterprise HR Platform</span><span class="tag">Live · Enterprise</span></div>
+      <div class="entry-meta">App Store</div>
+    </div>
+    <div class="tech">Flutter, Next.js, FastAPI, PostgreSQL, Redis, GCP</div>
+    <ul>
+      <li>Full employee lifecycle — onboarding, attendance, payroll, leave, approvals, performance reviews, and reporting dashboards.</li>
+      <li>Secure REST APIs with JWT auth, role-based permissions, Redis caching, and mobile-first workflows for employees, managers, and administrators.</li>
+    </ul>
+  </div>
+
+  <div class="entry avoid-break">
+    <div class="entry-head">
+      <div><span class="entry-title">Law Lion</span> — <span class="entry-org">Legal Intelligence Platform</span><span class="tag">GenAI</span></div>
+    </div>
+    <div class="tech">Next.js, FastAPI, PostgreSQL, Redis, RAG, Vector DB, LLM APIs</div>
+    <ul>
+      <li>AI legal assistant with semantic case retrieval, AI-assisted drafting, and a legal Q&amp;A chatbot built on RAG pipelines and vector search.</li>
+      <li>Next.js decision-support dashboard that reduced legal research and drafting time from hours to seconds.</li>
+    </ul>
+  </div>
+
+  <div class="entry avoid-break">
+    <div class="entry-head">
+      <div><span class="entry-title">MamaMate AI</span> — <span class="entry-org">AI Pregnancy Guidance Platform</span><span class="tag">GenAI</span></div>
+    </div>
+    <div class="tech">Flutter, FastAPI, Agentic AI, RAG, Vector DB, Firebase</div>
+    <ul>
+      <li>Personalised health and pregnancy-stage recommendations using RAG and vector search.</li>
+      <li>Agentic multi-step AI workflows with LLM API integration, served by FastAPI and a smooth Flutter experience.</li>
+    </ul>
+  </div>
+
+  <div class="entry avoid-break">
+    <div class="entry-head">
+      <div><span class="entry-title">Medical Image Classification</span> — <span class="entry-org">Cloud ML System</span><span class="tag">ML</span></div>
+    </div>
+    <div class="tech">FastAPI, Next.js, PostgreSQL, Redis, Docker, Google Cloud Run</div>
+    <ul>
+      <li>Cloud-hosted inference system with secure user access, prediction history, admin review workflows, and performance dashboards.</li>
+      <li>Redis inference caching and FastAPI model serving on Cloud Run — sub-3s prediction latency and 93% classification accuracy.</li>
+    </ul>
+  </div>
+
+  <!-- ================= EDUCATION / LEADERSHIP ================= -->
+  <div class="avoid-break">
+    <h2>Education</h2>
+    <div class="entry-head">
+      <div><span class="entry-title">BSc Computer Science</span> — <span class="entry-org">University of Engineering &amp; Technology (UET), Peshawar</span></div>
+      <div class="entry-meta">Sep 2020 – Jul 2024</div>
+    </div>
+  </div>
+
+  <div class="avoid-break">
+    <h2>Leadership</h2>
+    <div class="entry-head">
+      <div><span class="entry-title">Treasurer</span> — <span class="entry-org">UET Sports Society, Peshawar, Pakistan</span></div>
+      <div class="entry-meta">Sep 2023 – Jul 2024</div>
+    </div>
+    <ul>
+      <li>Managed corporate and government sponsorships and helped lead USS EXPO 24 with 2,000+ participants.</li>
+    </ul>
+  </div>
+
+  <div class="avoid-break">
+    <h2>Languages</h2>
+    <div>English (Fluent) &nbsp;•&nbsp; Urdu (Native) &nbsp;•&nbsp; Arabic (Basic)</div>
+  </div>
+
+</body>
+</html>

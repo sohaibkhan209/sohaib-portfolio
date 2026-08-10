@@ -1,131 +1,120 @@
 /**
- * SEO Configuration for Sohaib Khan Portfolio
- * This file handles meta tags, Open Graph, Twitter Cards, and Structured Data
+ * SEO for the Sohaib Khan portfolio
+ * ---------------------------------------------------------------------------
+ * Injects meta tags, Open Graph, Twitter Cards and Person structured data.
+ * Reads names, roles and contact details from portfolio.js so the CV, the page
+ * and the search-engine metadata never drift apart.
+ *
+ * Only SITE below is hand-maintained — update `url` if the domain changes.
  */
 
+const SITE = {
+  url: "https://sohaibkhan.dev/",
+  twitterHandle: "@sohaibkhan209",
+  themeColor: "#08090A"
+};
+
+const P = window.PORTFOLIO || {};
+
 const SEO_CONFIG = {
-  // Basic Meta
-  title: "Sohaib Khan - Flutter Developer | Mobile App Development Expert",
-  description: "Flutter Developer with 3+ years of experience building scalable mobile applications for Android and iOS. Expertise in Flutter, Dart, Firebase, REST APIs. Based in Riyadh, Saudi Arabia. Open to opportunities.",
-  keywords: "Flutter Developer, Mobile App Developer, Android Developer, iOS Developer, Dart, Firebase, REST APIs, Sohaib Khan, Cross-Platform Development, Mobile Applications, Saudi Arabia, Riyadh",
+  title: "Sohaib Khan — Full-Stack Developer | React, Next.js, FastAPI, Flutter & GenAI",
+
+  description:
+    "Full-Stack Developer with 5+ years building enterprise web, mobile and AI/GenAI applications. " +
+    "React & Next.js front-ends, FastAPI and NestJS microservices, Flutter and React Native apps live on the " +
+    "App Store and Google Play. Based in Makkah, Saudi Arabia — open to Riyadh. Transferable Iqama.",
+
+  keywords: [
+    "Full-Stack Developer", "Full Stack Developer Saudi Arabia", "React Developer", "Next.js Developer",
+    "TypeScript Developer", "FastAPI Developer", "NestJS Developer", "Python Developer",
+    "Flutter Developer", "React Native Developer", "Mobile App Developer",
+    "GenAI Developer", "AI Engineer", "RAG", "LLM Integration", "Vector Database",
+    "Microservices", "Docker", "Google Cloud", "PostgreSQL", "Redis",
+    "Sohaib Khan", "Developer Makkah", "Developer Riyadh", "Software Engineer KSA"
+  ].join(", "),
+
   author: "Sohaib Khan",
-  
-  // Open Graph (Facebook, LinkedIn)
+
   og: {
-    title: "Sohaib Khan - Flutter Developer",
-    description: "Experienced Flutter Developer specializing in scalable mobile applications. 3+ years building production-ready Android & iOS apps.",
-    type: "website",
-    url: "https://sohaibkhan.dev", // Update with actual domain
-    image: "assets/images/Sohaib-Hero.jpg",
-    siteName: "Sohaib Khan Portfolio"
+    title: "Sohaib Khan — Full-Stack Developer | Web, Mobile & GenAI",
+    description:
+      "5+ years building enterprise web, mobile and GenAI applications. React, Next.js, FastAPI, NestJS, " +
+      "Flutter — with 5+ apps live on the App Store and Google Play.",
+    type: "profile",
+    url: SITE.url,
+    image: SITE.url + "assets/images/Sohaib-Hero-opt.jpg",
+    siteName: "Sohaib Khan — Portfolio"
   },
-  
-  // Twitter Card
+
   twitter: {
     card: "summary_large_image",
-    title: "Sohaib Khan - Flutter Developer",
-    description: "Flutter Developer with 3+ years of experience. Building scalable mobile apps for Android & iOS.",
-    image: "assets/images/Sohaib-Hero.jpg",
-    creator: "@sohaibkhan209" // Update with actual Twitter handle
+    title: "Sohaib Khan — Full-Stack Developer",
+    description:
+      "Enterprise web, mobile & GenAI applications. React · Next.js · FastAPI · NestJS · Flutter · GCP.",
+    image: SITE.url + "assets/images/Sohaib-Hero-opt.jpg",
+    creator: SITE.twitterHandle
   },
-  
-  // Structured Data (JSON-LD)
+
   structuredData: {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Sohaib Khan",
-    "jobTitle": "Flutter Developer",
-    "description": "Flutter Developer with 3+ years of experience building scalable mobile applications for Android and iOS.",
-    "url": "https://sohaibkhan.dev",
-    "image": "assets/images/Sohaib-Hero.jpg",
-    "email": "sohaib.akhund209@gmail.com",
-    "telephone": "+966538038296",
-    "address": {
+    name: P.personal?.name || "Sohaib Khan",
+    givenName: "Sohaib",
+    familyName: "Khan",
+    jobTitle: P.personal?.title || "Full-Stack Developer",
+    description:
+      P.personal?.bio ||
+      "Full-Stack Developer building enterprise web, mobile and AI/GenAI applications.",
+    url: SITE.url,
+    image: SITE.url + "assets/images/Sohaib-Hero-opt.jpg",
+    email: P.contact?.email || "sohaib.akhund209@gmail.com",
+    telephone: P.contact?.phone || "+966538038296",
+    address: {
       "@type": "PostalAddress",
-      "addressLocality": "Riyadh",
-      "addressCountry": "Saudi Arabia"
+      addressLocality: P.contact?.location?.city || "Makkah",
+      addressCountry: "Saudi Arabia"
     },
-    "sameAs": [
-      "https://github.com/sohaibkhan209",
-      "https://linkedin.com/in/sohaibkhan209"
+    sameAs: [
+      P.social?.github || "https://github.com/sohaibkhan209",
+      P.social?.linkedin || "https://linkedin.com/in/sohaibkhan209"
     ],
-    "knowsAbout": [
-      "Flutter",
-      "Dart",
-      "Firebase",
-      "Mobile App Development",
-      "Android Development",
-      "iOS Development",
-      "REST APIs",
-      "Python",
-      "Machine Learning"
+    knowsLanguage: (P.languages || []).map((l) => l.name),
+    knowsAbout: [
+      "Full-Stack Development", "TypeScript", "JavaScript", "React", "Next.js",
+      "Python", "FastAPI", "NestJS", "Node.js", "REST APIs", "Microservices",
+      "JWT Authentication", "Role-Based Access Control",
+      "Generative AI", "LLM API Integration", "Retrieval-Augmented Generation",
+      "Vector Databases", "Agentic AI Workflows", "Machine Learning",
+      "Flutter", "Dart", "React Native", "iOS Development", "Android Development",
+      "Docker", "CI/CD", "Google Cloud Platform", "PostgreSQL", "Redis", "Firebase"
     ],
-    "alumniOf": {
+    alumniOf: {
       "@type": "CollegeOrUniversity",
-      "name": "UET Peshawar",
-      "description": "B.S. in Computer Science"
+      name: "University of Engineering & Technology (UET), Peshawar",
+      description: "BSc Computer Science, 2020–2024"
     },
-    "worksFor": {
+    worksFor: {
       "@type": "Organization",
-      "name": "Cloud Business Company",
-      "address": {
+      name: P.personal?.company || "Vision Solutions",
+      address: {
         "@type": "PostalAddress",
-        "addressLocality": "Riyadh",
-        "addressCountry": "Saudi Arabia"
+        addressLocality: "Makkah",
+        addressCountry: "Saudi Arabia"
       }
+    },
+    seeks: {
+      "@type": "Demand",
+      name: "Full-Stack, Mobile and AI Engineering roles in Saudi Arabia"
     }
   }
 };
 
-// Function to inject all SEO meta tags
-function injectSEO() {
-  const head = document.head;
-  
-  // Basic Meta Tags
-  setMeta("description", SEO_CONFIG.description);
-  setMeta("keywords", SEO_CONFIG.keywords);
-  setMeta("author", SEO_CONFIG.author);
-  setMeta("robots", "index, follow");
-  setMeta("language", "English");
-  setMeta("revisit-after", "7 days");
-  
-  // Canonical URL
-  const canonical = document.createElement("link");
-  canonical.rel = "canonical";
-  canonical.href = SEO_CONFIG.og.url;
-  head.appendChild(canonical);
-  
-  // Open Graph Meta Tags
-  setMeta("og:title", SEO_CONFIG.og.title, "property");
-  setMeta("og:description", SEO_CONFIG.og.description, "property");
-  setMeta("og:type", SEO_CONFIG.og.type, "property");
-  setMeta("og:url", SEO_CONFIG.og.url, "property");
-  setMeta("og:image", SEO_CONFIG.og.image, "property");
-  setMeta("og:site_name", SEO_CONFIG.og.siteName, "property");
-  setMeta("og:locale", "en_US", "property");
-  
-  // Twitter Card Meta Tags
-  setMeta("twitter:card", SEO_CONFIG.twitter.card);
-  setMeta("twitter:title", SEO_CONFIG.twitter.title);
-  setMeta("twitter:description", SEO_CONFIG.twitter.description);
-  setMeta("twitter:image", SEO_CONFIG.twitter.image);
-  setMeta("twitter:creator", SEO_CONFIG.twitter.creator);
-  
-  // Structured Data (JSON-LD)
-  const script = document.createElement("script");
-  script.type = "application/ld+json";
-  script.textContent = JSON.stringify(SEO_CONFIG.structuredData, null, 2);
-  head.appendChild(script);
-  
-  // Additional SEO enhancements
-  setMeta("theme-color", "#08090A");
-  setMeta("msapplication-TileColor", "#08090A");
-  
-  console.log("✅ SEO meta tags injected successfully");
-}
+/* -------------------------------------------------------------------------
+   Injection
+------------------------------------------------------------------------- */
 
-// Helper function to create/update meta tags
 function setMeta(name, content, attributeType = "name") {
+  if (!content) return;
   let meta = document.querySelector(`meta[${attributeType}="${name}"]`);
   if (!meta) {
     meta = document.createElement("meta");
@@ -135,14 +124,63 @@ function setMeta(name, content, attributeType = "name") {
   meta.setAttribute("content", content);
 }
 
-// Auto-inject SEO when DOM is ready
+function setLink(rel, href) {
+  let link = document.querySelector(`link[rel="${rel}"]`);
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = rel;
+    document.head.appendChild(link);
+  }
+  link.href = href;
+}
+
+function injectSEO() {
+  // Basic
+  setMeta("description", SEO_CONFIG.description);
+  setMeta("keywords", SEO_CONFIG.keywords);
+  setMeta("author", SEO_CONFIG.author);
+  setMeta("robots", "index, follow, max-image-preview:large, max-snippet:-1");
+  setMeta("googlebot", "index, follow");
+  setMeta("language", "English");
+
+  setLink("canonical", SITE.url);
+
+  // Open Graph
+  setMeta("og:title", SEO_CONFIG.og.title, "property");
+  setMeta("og:description", SEO_CONFIG.og.description, "property");
+  setMeta("og:type", SEO_CONFIG.og.type, "property");
+  setMeta("og:url", SEO_CONFIG.og.url, "property");
+  setMeta("og:image", SEO_CONFIG.og.image, "property");
+  setMeta("og:image:alt", "Sohaib Khan — Full-Stack Developer", "property");
+  setMeta("og:site_name", SEO_CONFIG.og.siteName, "property");
+  setMeta("og:locale", "en_US", "property");
+  setMeta("profile:first_name", "Sohaib", "property");
+  setMeta("profile:last_name", "Khan", "property");
+
+  // Twitter
+  setMeta("twitter:card", SEO_CONFIG.twitter.card);
+  setMeta("twitter:title", SEO_CONFIG.twitter.title);
+  setMeta("twitter:description", SEO_CONFIG.twitter.description);
+  setMeta("twitter:image", SEO_CONFIG.twitter.image);
+  setMeta("twitter:creator", SEO_CONFIG.twitter.creator);
+
+  // Theme
+  setMeta("theme-color", SITE.themeColor);
+  setMeta("msapplication-TileColor", SITE.themeColor);
+
+  // Structured data
+  const script = document.createElement("script");
+  script.type = "application/ld+json";
+  script.textContent = JSON.stringify(SEO_CONFIG.structuredData);
+  document.head.appendChild(script);
+}
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", injectSEO);
 } else {
   injectSEO();
 }
 
-// Export for potential module usage
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { SEO_CONFIG, injectSEO };
 }
