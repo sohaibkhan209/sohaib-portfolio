@@ -30,7 +30,20 @@ updates — you never need to touch `index.html` for a content change.
 Append an object to `projects`. Set `categories` to any of `enterprise`, `ai`,
 `mobile` (these drive the filter tabs), `live: true` for a green **Live** badge,
 and `icon` to one of `truck`, `users`, `scale`, `heart`, `activity`, `wallet`,
-`code`. `image` is optional — projects without one get a generated card backdrop.
+`code`. `image` is optional — projects without one get a card backdrop with
+their icon. The first project in the list is shown as the large featured card.
+Add `links` to show store buttons, e.g.
+`links: [{ label: "App Store", url: "…" }, { label: "Google Play", url: "…" }]`
+(a label containing "App Store" or "Google Play" gets the matching logo);
+`link` + `linkLabel` add a single text link.
+
+### Light and dark mode
+
+The site follows the visitor's system setting, and the sun/moon button in the
+header overrides it (remembered in `localStorage`). All colours are CSS
+variables at the top of the `<style>` block in `index.html`: light values on
+`:root`, dark values repeated in the `prefers-color-scheme: dark` block and the
+`[data-theme="dark"]` block — change a dark colour in both.
 
 ### Skill and tech icons
 
@@ -80,7 +93,11 @@ sips -s format jpeg -s formatOptions 88 /tmp/og.png --out assets/images/og-card.
 ```
 
 `sitemap.xml` and `robots.txt` also carry the domain — update all three if it
-changes. They currently point at `https://sohaibkhan.dev/`.
+changes. They currently point at `https://www.sohaibkhan.dev/`.
+
+The hero name line, heading and bio are also written statically in the
+`<body>` of `index.html` so crawlers read them; keep them in sync with
+`personal` in `portfolio.js`.
 
 ### After deploying a change to the title or description
 

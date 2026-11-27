@@ -181,6 +181,7 @@ window.PORTFOLIO = {
      PROJECTS
      categories → used by the filter bar: enterprise | ai | mobile
      icon       → key from the ICONS map in index.html
+     links      → store buttons: [{ label: "App Store" | "Google Play", url }]
   ====================================================================== */
   projectFilters: [
     { id: "all",        label: "All Work" },
@@ -207,7 +208,11 @@ window.PORTFOLIO = {
       ],
       tech: ["Flutter", "Next.js", "TypeScript", "FastAPI", "NestJS", "PostgreSQL", "Redis", "WebSockets", "Docker", "GCP"],
       link: null,
-      linkLabel: null
+      linkLabel: null,
+      links: [
+        { label: "App Store",   url: "https://apps.apple.com/sa/app/vision-fleet/id6773099980" },
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.vsolution.visionfleet" }
+      ]
     },
     {
       id: 2,
@@ -215,7 +220,7 @@ window.PORTFOLIO = {
       subtitle: "Enterprise HR & Workforce Platform",
       categories: ["enterprise", "mobile"],
       live: true,
-      badges: ["Enterprise", "App Store"],
+      badges: ["Enterprise", "App Store & Play"],
       icon: "users",
       image: null,
       description: "End-to-end employee lifecycle platform serving employees, managers and administrators from one system.",
@@ -226,7 +231,11 @@ window.PORTFOLIO = {
       ],
       tech: ["Flutter", "Next.js", "FastAPI", "PostgreSQL", "Redis", "GCP"],
       link: null,
-      linkLabel: null
+      linkLabel: null,
+      links: [
+        { label: "App Store",   url: "https://apps.apple.com/sa/app/vs-hr/id6807817632" },
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=sa.com.vsolution.visionhr" }
+      ]
     },
     {
       id: 3,
@@ -236,7 +245,7 @@ window.PORTFOLIO = {
       live: false,
       badges: ["GenAI", "RAG"],
       icon: "scale",
-      image: null,
+      image: "assets/images/project-lawlion.webp",
       description: "AI legal assistant that retrieves relevant case law, drafts documents and answers legal questions in seconds.",
       highlights: [
         "Semantic case retrieval over a vector database using RAG pipelines",
@@ -244,8 +253,8 @@ window.PORTFOLIO = {
         "Next.js decision-support dashboard — research and drafting cut from hours to seconds"
       ],
       tech: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "RAG", "Vector DB", "LLM APIs"],
-      link: null,
-      linkLabel: null
+      link: "https://thelawlion.com/",
+      linkLabel: "Visit thelawlion.com"
     },
     {
       id: 4,
@@ -255,7 +264,7 @@ window.PORTFOLIO = {
       live: false,
       badges: ["GenAI", "Agentic AI"],
       icon: "heart",
-      image: null,
+      image: "assets/images/project-mamamate.webp",
       description: "Personalised pregnancy companion delivering stage-aware health guidance through agentic AI workflows.",
       highlights: [
         "Personalised health and pregnancy-stage recommendations via RAG and vector search",
