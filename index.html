@@ -14,7 +14,7 @@
        Update alongside portfolio.js when the headline changes.
   =========================================================== -->
   <meta name="description" content="Full-Stack Developer with 5+ years building enterprise web, mobile and AI/GenAI applications. React &amp; Next.js front-ends, FastAPI and NestJS microservices, Flutter and React Native apps live on the App Store and Google Play. Based in Makkah, Saudi Arabia — open to Riyadh. Transferable Iqama.">
-  <meta name="keywords" content="Full-Stack Developer, Full Stack Developer Saudi Arabia, React Developer, Next.js Developer, TypeScript Developer, FastAPI Developer, NestJS Developer, Python Developer, Flutter Developer, React Native Developer, GenAI Developer, AI Engineer, RAG, LLM Integration, Microservices, Docker, Google Cloud, PostgreSQL, Redis, Sohaib Khan, Developer Makkah, Developer Riyadh, Software Engineer KSA">
+  <meta name="keywords" content="Full-Stack Developer, Full Stack Developer Saudi Arabia, React Developer, Next.js Developer, TypeScript Developer, FastAPI Developer, NestJS Developer, Python Developer, Flutter Developer, React Native Developer, GenAI Developer, AI Engineer, RAG, LLM Integration, Deep Learning, Computer Vision, Medical Imaging, TensorFlow, Data Engineering, Data Analytics, Data Pipelines, TimescaleDB, Redis Streams, IoT Telemetry, Microservices, Docker, Google Cloud, PostgreSQL, Redis, Sohaib Khan, Developer Makkah, Developer Riyadh, Software Engineer KSA">
   <meta name="author" content="Sohaib Khan">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
@@ -495,7 +495,12 @@
     .practices h3 { font-size: 17px; letter-spacing: -0.01em; }
     .practice-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .practice { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-size: 13px; font-weight: 600; }
-    @media (max-width: 1000px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* A group left alone on the last row spans the full width instead */
+    @media (min-width: 1001px) { .skill-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } }
+    @media (max-width: 1000px) {
+      .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skill-card:last-child:nth-child(2n + 1) { grid-column: 1 / -1; }
+    }
     @media (max-width: 640px) { .skills { grid-template-columns: minmax(0, 1fr); } }
 
     /* ---------- Work ---------- */
@@ -553,6 +558,31 @@
     .card-media { width: 100%; height: 230px; object-fit: cover; background: var(--line); }
     .card-icon { height: 230px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
     .card-icon svg { width: 64px; height: 64px; }
+
+    /* Phone screenshots in a staggered row */
+    .phones { display: flex; justify-content: center; align-items: center; gap: 14px; width: 100%; }
+    .phone-shot {
+      flex: 0 1 31%; min-width: 0; max-width: 168px; height: auto;
+      border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--mock-shadow); background: var(--surface);
+    }
+    .phones .phone-shot:nth-child(2) { transform: translateY(-16px); }
+    .card-phones { height: 230px; display: flex; align-items: center; justify-content: center; padding: 22px 24px 6px; overflow: hidden; background: var(--accent-soft); }
+    .card-phones .phone-shot { flex: none; width: auto; max-width: none; height: 186px; border-radius: 14px; }
+
+    /* Web screenshot with the mobile app on top, cropped by the card edge */
+    .media-combo { position: relative; height: 230px; overflow: hidden; background: var(--accent-soft); }
+    /* In the large card the dashboard fills the width and the phone overlaps its lower-right corner */
+    .feature-visual .media-combo { width: 100%; height: auto; padding: 0 7% 9% 0; overflow: visible; background: transparent; }
+    .feature-visual .combo-main { position: relative; left: 0; top: 0; display: block; width: 100%; }
+    .feature-visual .combo-phone { top: auto; right: 0; bottom: 0; width: 27%; max-width: 156px; border-radius: 18px; }
+    .combo-main {
+      position: absolute; left: 24px; top: 26px; width: 76%; height: auto;
+      border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--mock-shadow);
+    }
+    .combo-phone {
+      position: absolute; right: 22px; top: 44px; width: 24%; max-width: 128px; height: auto;
+      border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--mock-shadow);
+    }
     .card-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 14px; padding: 32px; }
     .card h3 { font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; }
     .card .tech-chips { margin-top: auto; padding-top: 4px; }
@@ -743,7 +773,7 @@
     <section id="skills" class="container section">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Full stack · Mobile · GenAI · Cloud</span>
+          <span class="eyebrow">Full stack · Mobile · GenAI · Data · Cloud</span>
           <h2>Technical skills</h2>
         </div>
         <p class="section-note">The stack I use day to day to take enterprise products from API contract to app store.</p>
@@ -1008,10 +1038,28 @@
         '</div>';
       };
 
+      /* Real screenshots: a row of phones, or a web screenshot with a phone on top */
+      var galleryOf = function (p) { return (p.gallery || []).filter(Boolean); };
+      var phonesHtml = function (p) {
+        return '<div class="phones">' + galleryOf(p).map(function (src, i) {
+          return '<img class="phone-shot" src="' + esc(src) + '" alt="' + esc(p.title + ' app screen ' + (i + 1)) + '" loading="lazy">';
+        }).join('') + '</div>';
+      };
+      var comboHtml = function (p) {
+        return '<div class="media-combo">' +
+          '<img class="combo-main" src="' + esc(p.image) + '" alt="' + esc(p.title + ' web dashboard') + '" loading="lazy">' +
+          '<img class="combo-phone" src="' + esc(galleryOf(p)[0]) + '" alt="' + esc(p.title + ' mobile app') + '" loading="lazy">' +
+        '</div>';
+      };
+
       var featureHtml = function (p) {
-        var visual = p.image
-          ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">'
-          : (p.icon === 'truck' ? fleetMap(p) : '<div class="card-icon">' + projectIcon(p.icon) + '</div>');
+        var visual = p.image && galleryOf(p).length
+          ? comboHtml(p)
+          : p.image
+            ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">'
+            : galleryOf(p).length
+              ? phonesHtml(p)
+              : (p.icon === 'truck' ? fleetMap(p) : '<div class="card-icon">' + projectIcon(p.icon) + '</div>');
         return '<article class="feature" data-cats="' + cats(p) + '">' +
           '<div class="feature-visual">' + visual + '</div>' +
           '<div class="feature-body">' +
@@ -1027,9 +1075,13 @@
       };
 
       var cardHtml = function (p) {
-        var media = p.image
-          ? '<img class="card-media" src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">'
-          : '<div class="card-icon">' + projectIcon(p.icon) + '</div>';
+        var media = p.image && galleryOf(p).length
+          ? comboHtml(p)
+          : p.image
+            ? '<img class="card-media" src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">'
+            : galleryOf(p).length
+              ? '<div class="card-phones">' + phonesHtml(p) + '</div>'
+              : '<div class="card-icon">' + projectIcon(p.icon) + '</div>';
         return '<article class="card" data-cats="' + cats(p) + '">' +
           media +
           '<div class="card-body">' +

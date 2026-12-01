@@ -36,6 +36,8 @@ Add `links` to show store buttons, e.g.
 `links: [{ label: "App Store", url: "…" }, { label: "Google Play", url: "…" }]`
 (a label containing "App Store" or "Google Play" gets the matching logo);
 `link` + `linkLabel` add a single text link.
+Add `gallery` (a list of phone screenshot paths) to show a row of phones; with
+`image` also set, the first phone sits on top of the web screenshot.
 
 ### Light and dark mode
 

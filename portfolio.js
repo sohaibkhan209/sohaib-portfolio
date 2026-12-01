@@ -26,8 +26,9 @@ window.PORTFOLIO = {
     about: [
       "I'm a Full-Stack Developer based in Makkah, Saudi Arabia, currently engineering enterprise fleet, HR and operations platforms at Vision Solutions. My work spans the full delivery cycle — API contract design, front-end architecture, mobile release management, deployment and post go-live performance tuning.",
       "On the back end I build REST and microservice APIs with FastAPI and NestJS, secured by JWT authentication and role-based access control, backed by PostgreSQL and Redis. On the front end I work in TypeScript with React and Next.js, using SSR, SSG and ISR to keep enterprise dashboards fast under real load.",
-      "I integrate GenAI where it removes real work: LLM APIs, RAG pipelines, vector search and agentic workflows feeding decision-support dashboards — including Law Lion, a legal intelligence platform that cut research and drafting time from hours to seconds.",
-      "For mobile I ship cross-platform with Flutter and React Native (Expo), using Expo Go for rapid iteration and EAS for store builds and over-the-air updates. Five applications and counting are live on the Apple App Store and Google Play."
+      "I integrate GenAI where it removes real work: LLM APIs, RAG pipelines, vector search and agentic workflows feeding decision-support dashboards — including Law Lion, a legal intelligence platform that cut research and drafting time from hours to seconds. I've also applied deep learning to medical imaging: a knee osteoarthritis system that grades X-rays on the Kellgren-Lawrence scale with an EfficientNetB5 model at 95% validation accuracy.",
+      "For mobile I ship cross-platform with Flutter and React Native (Expo), using Expo Go for rapid iteration and EAS for store builds and over-the-air updates. Five applications and counting are live on the Apple App Store and Google Play.",
+      "On the data side I build the pipelines behind the dashboards. Vision Fleet ingests live GPS telemetry from Teltonika devices over TCP, streams it through Redis Streams into PostgreSQL and TimescaleDB hypertables with compression and retention policies, and turns it into analytics on fleet utilisation, fuel efficiency, driver behaviour and temperature compliance, delivered as branded PDF and Excel reports. In VS-HR, scheduled nightly jobs close each day's attendance and HR reports export straight to Excel."
     ]
   },
 
@@ -71,7 +72,7 @@ window.PORTFOLIO = {
     { label: "Based in",   value: "Makkah, Saudi Arabia" },
     { label: "Relocation", value: "Open to Riyadh & KSA-wide" },
     { label: "Work status", value: "Transferable Iqama" },
-    { label: "Focus",      value: "Full-Stack · Mobile · GenAI" },
+    { label: "Focus",      value: "Full-Stack · Mobile · GenAI · Data" },
     { label: "Availability", value: "Open to opportunities" }
   ],
 
@@ -113,8 +114,11 @@ window.PORTFOLIO = {
       ]
     },
     {
-      title: "AI & GenAI",
+      title: "AI, Deep Learning & GenAI",
       items: [
+        { name: "TensorFlow & Keras",  icon: "tensorflow/tensorflow-original" },
+        { name: "Deep learning (CNNs)", icon: null },
+        { name: "Medical image classification", icon: null },
         { name: "LLM API integration", icon: null },
         { name: "RAG architecture",    icon: null },
         { name: "Agentic workflows",   icon: null },
@@ -143,6 +147,18 @@ window.PORTFOLIO = {
         { name: "Redis",      icon: "redis/redis-original" },
         { name: "Firebase",   icon: "firebase/firebase-plain" },
         { name: "CI/CD · Git", icon: "git/git-original" }
+      ]
+    },
+    {
+      title: "Data Engineering & Analytics",
+      items: [
+        { name: "Real-time IoT telemetry pipelines", icon: null },
+        { name: "Redis Streams",            icon: "redis/redis-original" },
+        { name: "TimescaleDB time-series",  icon: "postgresql/postgresql-original" },
+        { name: "Scheduled batch jobs",     icon: null },
+        { name: "Excel & CSV import / export", icon: null },
+        { name: "KPI dashboards (Recharts, ApexCharts)", icon: null },
+        { name: "PDF & Excel reporting",    icon: null }
       ]
     }
   ],
@@ -182,6 +198,8 @@ window.PORTFOLIO = {
      categories → used by the filter bar: enterprise | ai | mobile
      icon       → key from the ICONS map in index.html
      links      → store buttons: [{ label: "App Store" | "Google Play", url }]
+     gallery    → phone screenshots; shown as a row of phones, or on top of
+                  `image` when both are set
   ====================================================================== */
   projectFilters: [
     { id: "all",        label: "All Work" },
@@ -192,6 +210,31 @@ window.PORTFOLIO = {
 
   projects: [
     {
+      id: 2,
+      title: "Vision Solution HR",
+      subtitle: "Enterprise HR & Workforce Platform",
+      categories: ["enterprise", "mobile"],
+      live: true,
+      badges: ["Enterprise", "App Store & Play"],
+      icon: "users",
+      image: "assets/images/vs-hr/dashboard.jpg",
+      gallery: ["assets/images/vs-hr/mobile-home.jpg"],
+      description: "End-to-end employee lifecycle platform serving employees, managers and administrators from one system.",
+      highlights: [
+        "Onboarding, attendance, payroll, leave, approvals, performance reviews and reporting",
+        "Secure REST APIs with JWT auth and granular role-based permissions per persona",
+        "Mobile-first workflows with Redis caching for fast approval and attendance flows",
+        "Scheduled nightly attendance runs, bulk Excel imports and exportable HR reports"
+      ],
+      tech: ["Flutter", "Next.js", "FastAPI", "PostgreSQL", "Redis", "GCP"],
+      link: null,
+      linkLabel: null,
+      links: [
+        { label: "App Store",   url: "https://apps.apple.com/sa/app/vs-hr/id6807817632" },
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=sa.com.vsolution.visionhr" }
+      ]
+    },
+    {
       id: 1,
       title: "Vision Fleet",
       subtitle: "Enterprise Fleet Management Platform",
@@ -200,41 +243,25 @@ window.PORTFOLIO = {
       badges: ["Enterprise", "App Store & Play"],
       icon: "truck",
       image: null,
+      gallery: [
+        "assets/images/vision-fleet/01-home.jpg",
+        "assets/images/vision-fleet/02-live-map.jpg",
+        "assets/images/vision-fleet/04-trip-route.jpg"
+      ],
       description: "Real-time fleet operations platform for tracking, dispatch and maintenance across an entire vehicle estate.",
       highlights: [
         "Live GPS tracking, geofencing, route optimisation, trip history and driver monitoring",
         "Next.js admin dashboard with real-time WebSocket updates, RBAC and analytics",
-        "Automated maintenance scheduling backed by Redis caching for enterprise load"
+        "Automated maintenance scheduling backed by Redis caching for enterprise load",
+        "Telemetry pipeline: Teltonika devices over TCP → Redis Streams → TimescaleDB hypertables with compression and retention",
+        "30+ analytics and report endpoints — utilisation, fuel efficiency, driver scores, temperature compliance — exported as PDF and Excel"
       ],
-      tech: ["Flutter", "Next.js", "TypeScript", "FastAPI", "NestJS", "PostgreSQL", "Redis", "WebSockets", "Docker", "GCP"],
+      tech: ["Flutter", "Next.js", "TypeScript", "FastAPI", "NestJS", "PostgreSQL", "TimescaleDB", "Redis Streams", "WebSockets", "Docker", "GCP"],
       link: null,
       linkLabel: null,
       links: [
         { label: "App Store",   url: "https://apps.apple.com/sa/app/vision-fleet/id6773099980" },
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.vsolution.visionfleet" }
-      ]
-    },
-    {
-      id: 2,
-      title: "Vision Solution HR",
-      subtitle: "Enterprise HR & Workforce Platform",
-      categories: ["enterprise", "mobile"],
-      live: true,
-      badges: ["Enterprise", "App Store & Play"],
-      icon: "users",
-      image: null,
-      description: "End-to-end employee lifecycle platform serving employees, managers and administrators from one system.",
-      highlights: [
-        "Onboarding, attendance, payroll, leave, approvals, performance reviews and reporting",
-        "Secure REST APIs with JWT auth and granular role-based permissions per persona",
-        "Mobile-first workflows with Redis caching for fast approval and attendance flows"
-      ],
-      tech: ["Flutter", "Next.js", "FastAPI", "PostgreSQL", "Redis", "GCP"],
-      link: null,
-      linkLabel: null,
-      links: [
-        { label: "App Store",   url: "https://apps.apple.com/sa/app/vs-hr/id6807817632" },
-        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=sa.com.vsolution.visionhr" }
       ]
     },
     {
@@ -277,20 +304,23 @@ window.PORTFOLIO = {
     },
     {
       id: 5,
-      title: "Medical Image Classification",
-      subtitle: "Cloud ML Inference System",
-      categories: ["ai"],
+      title: "Knee Osteoarthritis Classification",
+      subtitle: "Deep Learning Medical Imaging System",
+      categories: ["ai", "mobile"],
       live: false,
-      badges: ["Machine Learning", "Cloud Run"],
+      badges: ["Deep Learning", "Medical Imaging"],
       icon: "activity",
       image: "assets/images/project-medical.jpg",
-      description: "Cloud-hosted diagnostic imaging system with secure access, prediction history and clinician review workflows.",
+      description: "Deep learning system that grades knee osteoarthritis severity from X-rays on the Kellgren-Lawrence (KL) scale, with a Flutter app that gives clinicians instant, confidence-scored results.",
       highlights: [
+        "EfficientNetB5 model (TensorFlow / Keras) trained on OAI knee X-rays, grading KL severity as Healthy, Moderate or Severe",
+        "95% validation accuracy, trained on a Kaggle T4 GPU with 224×224 inputs",
+        "Flutter app for clinicians: camera or gallery upload, confidence scores, Google sign-in and Firebase scan history",
         "93% classification accuracy with sub-3s prediction latency in production",
         "Redis inference caching and FastAPI model serving on Google Cloud Run",
         "Admin review workflows, prediction history and performance dashboards"
       ],
-      tech: ["FastAPI", "Next.js", "PostgreSQL", "Redis", "Docker", "Cloud Run", "CNN"],
+      tech: ["TensorFlow", "Keras", "EfficientNetB5", "CNN", "Flutter", "Firebase", "FastAPI", "Next.js", "PostgreSQL", "Redis", "Docker", "Cloud Run"],
       link: "https://github.com/sohaibkhan209/KOASystemFlutter",
       linkLabel: "View on GitHub"
     },
