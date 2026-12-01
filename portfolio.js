@@ -28,7 +28,7 @@ window.PORTFOLIO = {
       "On the back end I build REST and microservice APIs with FastAPI and NestJS, secured by JWT authentication and role-based access control, backed by PostgreSQL and Redis. On the front end I work in TypeScript with React and Next.js, using SSR, SSG and ISR to keep enterprise dashboards fast under real load.",
       "I integrate GenAI where it removes real work: LLM APIs, RAG pipelines, vector search and agentic workflows feeding decision-support dashboards — including Law Lion, a legal intelligence platform that cut research and drafting time from hours to seconds. I've also applied deep learning to medical imaging: a knee osteoarthritis system that grades X-rays on the Kellgren-Lawrence scale with an EfficientNetB5 model at 95% validation accuracy.",
       "For mobile I ship cross-platform with Flutter and React Native (Expo), using Expo Go for rapid iteration and EAS for store builds and over-the-air updates. Five applications and counting are live on the Apple App Store and Google Play.",
-      "On the data side I build the pipelines behind the dashboards. Vision Fleet ingests live GPS telemetry from Teltonika devices over TCP, streams it through Redis Streams into PostgreSQL and TimescaleDB hypertables with compression and retention policies, and turns it into analytics on fleet utilisation, fuel efficiency, driver behaviour and temperature compliance, delivered as branded PDF and Excel reports. In VS-HR, scheduled nightly jobs close each day's attendance and HR reports export straight to Excel."
+      "On the data side I build the pipelines behind the dashboards. Vision Fleet ingests live GPS telemetry from Teltonika devices over TCP, streams it through Redis Streams into PostgreSQL and TimescaleDB hypertables with compression and retention policies, and turns it into analytics on fleet utilisation, fuel efficiency, driver behaviour and temperature compliance, delivered as branded PDF and Excel reports. In VS-HR, scheduled nightly jobs close each day's attendance and HR reports export straight to Excel. I also work with ClickHouse, data lakes and data warehouses for analytical workloads, using ETL / ELT, batch and stream processing."
     ]
   },
 
@@ -152,9 +152,17 @@ window.PORTFOLIO = {
     {
       title: "Data Engineering & Analytics",
       items: [
+        { name: "ClickHouse",               icon: "clickhouse/clickhouse-original" },
+        { name: "Data warehouses",          icon: null },
+        { name: "Data lakes",               icon: null },
+        { name: "ETL / ELT pipelines",      icon: null },
+        { name: "Batch & stream processing", icon: null },
         { name: "Real-time IoT telemetry pipelines", icon: null },
         { name: "Redis Streams",            icon: "redis/redis-original" },
         { name: "TimescaleDB time-series",  icon: "postgresql/postgresql-original" },
+        { name: "Data modelling",           icon: null },
+        { name: "Partitioning, compression & retention", icon: null },
+        { name: "Data validation & de-duplication", icon: null },
         { name: "Scheduled batch jobs",     icon: null },
         { name: "Excel & CSV import / export", icon: null },
         { name: "KPI dashboards (Recharts, ApexCharts)", icon: null },
@@ -186,6 +194,7 @@ window.PORTFOLIO = {
     { name: "Dart",       icon: "dart/dart-original" },
     { name: "PostgreSQL", icon: "postgresql/postgresql-original" },
     { name: "Redis",      icon: "redis/redis-original" },
+    { name: "ClickHouse", icon: "clickhouse/clickhouse-original" },
     { name: "Docker",     icon: "docker/docker-original" },
     { name: "Google Cloud", icon: "googlecloud/googlecloud-original" },
     { name: "Firebase",   icon: "firebase/firebase-plain" },
@@ -445,7 +454,7 @@ window.PORTFOLIO = {
     // in the <head> of index.html — social crawlers do not run JavaScript.
     // Update them there when the headline below changes.
     copyrightName: "SOHAIB KHAN",
-    resumePath: "assets/resume/Sohaib-Khan-Resume.pdf",
+    resumePath: "assets/resume/Sohaib-Khan-Data-Engineer-CV.pdf",
     heroImage: "assets/images/Sohaib-Hero-opt.jpg",
     aboutImage: "assets/images/Sohaib-About.jpg"
   }

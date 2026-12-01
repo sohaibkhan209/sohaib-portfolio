@@ -56,20 +56,27 @@ monogram automatically — `null` is a valid `icon` value.
 
 ## Résumé
 
-- Published PDF: `assets/resume/Sohaib-Khan-Resume.pdf`
-- Source: `assets/resume/resume-source.html`
+The site's "Download CV" and "Résumé" buttons serve the data-engineering CV
+(`meta.resumePath` in `portfolio.js`):
 
-To regenerate the PDF after editing the source:
+- Published PDF: `assets/resume/Sohaib-Khan-Data-Engineer-CV.pdf`
+- Source: `assets/resume/data-engineer-cv-source.html` (the QR code in its header
+  links to https://www.sohaibkhan.dev/; a copy is in `assets/resume/portfolio-qr.svg`)
+- Earlier full-stack CV, kept for reference: `assets/resume/Sohaib-Khan-Resume.pdf`
+  from `assets/resume/resume-source.html`
+
+To regenerate the PDF after editing the source (the budget lets the Inter web
+font load before printing):
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --headless=new --no-pdf-header-footer \
-  --print-to-pdf=assets/resume/Sohaib-Khan-Resume.pdf \
-  assets/resume/resume-source.html
+  --headless=new --no-pdf-header-footer --virtual-time-budget=8000 \
+  --print-to-pdf=assets/resume/Sohaib-Khan-Data-Engineer-CV.pdf \
+  "file://$PWD/assets/resume/data-engineer-cv-source.html"
 ```
 
-Keep `resume-source.html` and `portfolio.js` in sync so the CV and the site tell
-the same story.
+Keep the CV source and `portfolio.js` in sync so the CV and the site tell the
+same story.
 
 ## SEO — read this before changing the headline
 
