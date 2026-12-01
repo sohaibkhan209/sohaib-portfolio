@@ -24,8 +24,8 @@
   body {
     margin: 0;
     font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 8.7pt;
-    line-height: 1.38;
+    font-size: 8.5pt;
+    line-height: 1.33;
     color: var(--body);
   }
   a { color: inherit; text-decoration: none; }
@@ -50,7 +50,7 @@
 
   /* ---------- Sections ---------- */
   h2 {
-    margin: 9pt 0 4.5pt;
+    margin: 8pt 0 4pt;
     padding-bottom: 2pt;
     border-bottom: 0.6pt solid var(--line);
     font-size: 8.6pt;
@@ -64,18 +64,20 @@
 
   /* ---------- Skills ---------- */
   table.skills { width: 100%; border-collapse: collapse; }
-  table.skills td { padding: 1.3pt 0; vertical-align: top; }
+  table.skills td { padding: 1pt 0; vertical-align: top; }
   table.skills td.k { width: 104pt; padding-right: 8pt; font-weight: 600; color: var(--ink); }
   table.skills tr.focus td.k { color: var(--accent); }
 
   /* ---------- Entries ---------- */
-  .entry { margin-bottom: 6.5pt; }
+  .entry { margin-bottom: 5.5pt; }
   .entry:last-child { margin-bottom: 0; }
   .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
   .entry-title { font-size: 9.2pt; font-weight: 700; color: var(--ink); }
   .entry-org { font-weight: 500; color: var(--body); }
   .entry-meta { font-size: 8.2pt; color: var(--muted); white-space: nowrap; }
   .tech { margin-top: 1.5pt; font-size: 8pt; color: var(--muted); }
+  .focus-line { margin-top: 1pt; font-size: 8pt; font-weight: 600; color: var(--accent); }
+  .dl { font-weight: 600; color: var(--ink); }
   .tag {
     margin-left: 5pt; padding: 0.6pt 4pt; border-radius: 3pt;
     background: var(--accent-soft); color: var(--accent);
@@ -83,7 +85,7 @@
   }
 
   ul { margin: 2pt 0 0; padding-left: 11pt; }
-  li { margin-bottom: 1.5pt; }
+  li { margin-bottom: 1.1pt; }
   li::marker { color: var(--accent); }
 
   .three-col { display: flex; gap: 16pt; }
@@ -147,12 +149,13 @@
       <div><span class="entry-title">Full-Stack &amp; Mobile Developer</span> — <span class="entry-org">Vision Solutions</span></div>
       <div class="entry-meta">Makkah, KSA &nbsp;|&nbsp; Jan 2025 – Present</div>
     </div>
+    <div class="focus-line">Data engineering &amp; analytics — telemetry pipelines, time-series storage, analytics and reporting</div>
     <ul>
       <li>Built the Vision Fleet telemetry pipeline: a TCP ingestion server parses Teltonika Codec 8 / 8E binary packets with CRC-16 validation, writes every record to Redis Streams before acknowledging the device (at-least-once delivery, de-duplicated by record ID), and loads it into PostgreSQL / TimescaleDB hypertables with compression and retention policies.</li>
-      <li>Built processing services on that stream — trip detection, an alert engine, offline monitoring, driver behaviour scoring and nightly daily summaries.</li>
+      <li>Built stream-processing services on the telemetry stream — trip detection, an alert engine, offline monitoring, driver behaviour scoring and nightly daily summaries.</li>
       <li>Designed 30+ analytics and report endpoints — fleet utilisation, distance, peak hours, fuel consumption and efficiency, temperature compliance and monthly executive reports — exported as branded PDF and Excel with Arabic right-to-left support.</li>
-      <li>Engineer Vision Fleet and VS-HR, both live on the App Store and Google Play, with TypeScript / Next.js front-ends, Node.js, FastAPI and NestJS services secured by JWT and RBAC, and Flutter / React Native apps.</li>
-      <li>VS-HR data workflows: scheduled nightly attendance runs, bulk Excel imports (employees, overtime, loans) and Excel exports for HR reporting.</li>
+      <li>VS-HR data workflows: scheduled nightly attendance runs, bulk Excel imports (employees, overtime, loans), and attendance, leave, overtime and payroll reports with Excel export.</li>
+      <li>Engineer Vision Fleet and VS-HR end to end, both live on the App Store and Google Play — TypeScript / Next.js front-ends, Node.js, FastAPI and NestJS services secured by JWT and RBAC, and Flutter / React Native apps.</li>
       <li>Containerise services with Docker and ship through CI/CD to Google Cloud, supporting UAT, production deployment, monitoring and performance tuning.</li>
     </ul>
   </div>
@@ -162,9 +165,11 @@
       <div><span class="entry-title">Full-Stack Developer</span> — <span class="entry-org">Cloud Business Company</span></div>
       <div class="entry-meta">Dammam, KSA &nbsp;|&nbsp; Aug 2024 – Jan 2025</div>
     </div>
+    <div class="focus-line">Real-time event data — loyalty events, pub/sub delivery, mobile release</div>
     <ul>
-      <li>Delivered BeesApp, a live cross-platform retail loyalty platform, integrating REST APIs, NFC visit detection, a digital points wallet and gamified retention flows for iOS and Android.</li>
-      <li>Used Redis pub/sub for live notifications and feed ranking; managed GCP infrastructure and Git / GitHub CI/CD release pipelines through to app-store deployment.</li>
+      <li>Delivered BeesApp, a live retail loyalty platform: NFC visit events, a digital points wallet and gamified retention flows served through REST APIs to iOS and Android apps.</li>
+      <li>Used Redis pub/sub for real-time event delivery — live notifications and feed ranking.</li>
+      <li>Managed GCP infrastructure and Git / GitHub CI/CD release pipelines through to app-store deployment.</li>
     </ul>
   </div>
 
@@ -173,10 +178,11 @@
       <div><span class="entry-title">Full-Stack Developer</span> — <span class="entry-org">CECOS College London</span></div>
       <div class="entry-meta">London, UK &nbsp;|&nbsp; Nov 2023 – Aug 2024</div>
     </div>
+    <div class="focus-line">Reporting &amp; analytics — automated reporting pipelines and data dashboards</div>
     <ul>
-      <li>Developed React dashboards for performance tracking, reporting and Moodle LMS data visualisation; integrated Redis session caching and Google Cloud Storage.</li>
-      <li>Built automated reporting pipelines on Cloud Run that reduced manual administration.</li>
-      <li>Built an academic portal with Next.js, FastAPI and PostgreSQL, applying RBAC across faculty, staff and student roles.</li>
+      <li>Built automated reporting pipelines on Cloud Run over academic and Moodle LMS data, reducing manual administration.</li>
+      <li>Developed React dashboards for performance tracking, reporting and Moodle LMS data visualisation, with Redis session caching and Google Cloud Storage.</li>
+      <li>Built an academic portal on Next.js, FastAPI and PostgreSQL with role-based access for faculty, staff and students.</li>
     </ul>
   </div>
 
@@ -185,9 +191,11 @@
       <div><span class="entry-title">Full-Stack &amp; Mobile Developer</span> — <span class="entry-org">Hoop</span></div>
       <div class="entry-meta">Peshawar, Pakistan &nbsp;|&nbsp; Dec 2021 – Nov 2023</div>
     </div>
+    <div class="focus-line">Backend &amp; databases — PostgreSQL modelling, migrations and caching</div>
     <ul>
-      <li>Built internal business applications with Next.js, FastAPI, PostgreSQL, SQLAlchemy, Alembic and JWT-secured REST APIs.</li>
-      <li>Containerised backend services on Google Cloud Run and Cloud SQL; Redis caching and CI/CD workflows improved response times and reduced database load.</li>
+      <li>Modelled PostgreSQL schemas with SQLAlchemy and managed versioned migrations with Alembic on Cloud SQL.</li>
+      <li>Added Redis caching and CI/CD workflows that improved response times and reduced database load.</li>
+      <li>Built internal business applications with Next.js, FastAPI and JWT-secured REST APIs, containerised on Google Cloud Run.</li>
     </ul>
   </div>
 
@@ -201,20 +209,20 @@
     </div>
     <div class="tech">Node.js, Redis Streams, PostgreSQL, TimescaleDB, Next.js, Flutter, WebSockets, Docker, GCP</div>
     <ul>
-      <li>End-to-end data flow from in-vehicle GPS devices to live maps, alerts, analytics dashboards and executive reports.</li>
-      <li>Live GPS tracking, geofencing, trip history, fuel and temperature monitoring, and automated maintenance scheduling.</li>
+      <li><span class="dl">Data:</span> TCP ingestion → Redis Streams → TimescaleDB hypertables (compression, retention) → trip detection, alerts, driver scoring and 30+ analytics and report endpoints.</li>
+      <li>Live GPS tracking, geofencing, trip history, fuel and temperature monitoring and automated maintenance scheduling — from in-vehicle device to dashboard and executive report.</li>
     </ul>
   </div>
 
   <div class="entry avoid-break">
     <div class="entry-head">
-      <div><span class="entry-title">VS-HR</span> — <span class="entry-org">Enterprise HR &amp; Workforce Platform</span><span class="tag">Live</span></div>
+      <div><span class="entry-title">VS-HR</span> — <span class="entry-org">Enterprise HR &amp; Workforce Platform</span><span class="tag">Live · Data</span></div>
       <div class="entry-meta">App Store &amp; Google Play</div>
     </div>
     <div class="tech">Flutter, Next.js, FastAPI, PostgreSQL, Redis, GCP</div>
     <ul>
-      <li>Onboarding, attendance, payroll, leave, approvals, performance reviews and reporting for employees, managers and HR, in English and Arabic.</li>
-      <li>Nightly attendance runs, bulk Excel imports and exportable HR reports, with role-based permissions per persona.</li>
+      <li><span class="dl">Data:</span> nightly attendance runs, bulk Excel imports (employees, overtime, loans) and attendance, leave, overtime and payroll reports with export history.</li>
+      <li>Onboarding, attendance, payroll, leave, approvals and performance reviews for employees, managers and HR, in English and Arabic, with role-based permissions.</li>
     </ul>
   </div>
 
@@ -225,7 +233,8 @@
     </div>
     <div class="tech">TensorFlow, Keras, EfficientNetB5, Flutter, Firebase, FastAPI, Redis, Cloud Run</div>
     <ul>
-      <li>EfficientNetB5 model trained on OAI knee X-rays to grade Kellgren-Lawrence severity (Healthy, Moderate, Severe) — 95% validation accuracy (93% in production).</li>
+      <li><span class="dl">Data:</span> OAI knee X-ray dataset; Kellgren-Lawrence grades 0–4 consolidated into Healthy, Moderate and Severe; images resized to 224×224 RGB with EfficientNet normalisation.</li>
+      <li>EfficientNetB5 model (TensorFlow / Keras) trained on a Kaggle T4 GPU — 95% validation accuracy (93% in production).</li>
       <li>Flutter clinician app with camera / gallery upload, confidence scores and Firebase scan history; FastAPI model serving on Cloud Run with Redis caching and sub-3s latency.</li>
     </ul>
   </div>
@@ -237,7 +246,8 @@
     </div>
     <div class="tech">Next.js, FastAPI, PostgreSQL, Redis, RAG, Vector DB, LLM APIs</div>
     <ul>
-      <li>AI legal assistant with semantic case retrieval, AI-assisted drafting and a legal Q&amp;A chatbot on RAG pipelines and vector search — research and drafting cut from hours to seconds.</li>
+      <li><span class="dl">Data:</span> legal documents embedded and indexed in a vector database for semantic case retrieval (RAG).</li>
+      <li>AI-assisted drafting and a legal Q&amp;A chatbot over LLM APIs — research and drafting cut from hours to seconds.</li>
     </ul>
   </div>
 
@@ -247,7 +257,8 @@
     </div>
     <div class="tech">Flutter, FastAPI, Agentic AI, RAG, Vector DB, Firebase</div>
     <ul>
-      <li>Personalised, stage-aware pregnancy guidance using RAG, vector search and agentic multi-step AI workflows over LLM APIs.</li>
+      <li><span class="dl">Data:</span> RAG and vector search over health guidance content, personalised by pregnancy stage.</li>
+      <li>Agentic multi-step AI workflows over LLM APIs, served by FastAPI to a Flutter app.</li>
     </ul>
   </div>
 
@@ -258,7 +269,8 @@
     </div>
     <div class="tech">Flutter, React Native, REST APIs, NFC, Redis, GCP</div>
     <ul>
-      <li>NFC visit detection, a digital points wallet and gamified retention flows, with Redis pub/sub powering live notifications and feed ranking.</li>
+      <li><span class="dl">Data:</span> NFC visit events and points-wallet transactions, with Redis pub/sub for real-time notifications and feed ranking.</li>
+      <li>Gamified retention flows on iOS and Android.</li>
     </ul>
   </div>
 
